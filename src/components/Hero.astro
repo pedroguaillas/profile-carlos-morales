@@ -1,0 +1,140 @@
+---
+<!-- Reemplazar con número real de WhatsApp: +593XXXXXXXXX -->
+const whatsappNumber = "593999999999";
+const whatsappMsg = encodeURIComponent("Hola Carlos, me gustaría solicitar una asesoría legal.");
+const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMsg}`;
+---
+<section class="hero-section relative flex flex-col items-center justify-center min-h-screen text-center px-6 py-24 overflow-hidden">
+
+  <!-- Ambient background glow -->
+  <div class="ambient-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Profile photo -->
+  <div class="relative mb-8 fade-in-up" style="animation-delay: 0.1s;">
+    <div class="photo-ring w-36 h-36 rounded-full overflow-hidden border-4 border-amber-400">
+      <img src="/carlos-profile.jpg" alt="Carlos F. Morales" class="w-full h-full object-cover" />
+    </div>
+    <span class="absolute -bottom-1 -right-1 text-2xl">🇪🇨</span>
+  </div>
+
+  <!-- Name with shine -->
+  <h1 class="name-shine text-5xl sm:text-6xl font-extrabold tracking-tight mb-3 leading-tight fade-in-up" style="font-family: 'Playfair Display', serif; animation-delay: 0.25s;">
+    Carlos F. Morales
+  </h1>
+
+  <!-- Title -->
+  <div class="flex items-center gap-2 text-amber-400 text-base font-semibold mb-6 uppercase tracking-widest fade-in-up" style="animation-delay: 0.4s;">
+    <span>⚖️</span>
+    <span>Abogado</span>
+  </div>
+
+  <!-- Specialization -->
+  <p class="text-zinc-400 text-sm sm:text-base max-w-sm leading-relaxed mb-8 fade-in-up" style="animation-delay: 0.55s;">
+    Maestrante en <span class="text-zinc-200">Derecho Procesal Penal</span> (UNEMI)
+    y <span class="text-zinc-200">Derecho Administrativo</span> (UBE)
+  </p>
+
+  <!-- Motto -->
+  <blockquote class="text-zinc-500 italic text-sm border-l-2 border-amber-400/60 pl-4 text-left max-w-xs mb-10 fade-in-up" style="animation-delay: 0.7s;">
+    "Da mihi factum, dabo tibi ius"
+  </blockquote>
+
+  <!-- WhatsApp CTA (primary) -->
+  <a
+    href={whatsappUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-btn fade-in-up flex items-center gap-3 px-8 py-4 rounded-full text-sm font-semibold mb-6 transition-all duration-300"
+    style="animation-delay: 0.85s;"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    Solicitar Asesoría
+  </a>
+
+  <!-- Social buttons -->
+  <div class="flex flex-col sm:flex-row gap-4 fade-in-up" style="animation-delay: 1s;">
+    <a
+      href="https://www.instagram.com/carlosfmoralesec"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-amber-400/60 text-white px-6 py-3 rounded-full transition-all duration-200 text-sm font-medium"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-pink-400">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+      @carlosfmoralesec
+    </a>
+
+    <a
+      href="https://www.tiktok.com/@carlos.morales.ec"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-amber-400/60 text-white px-6 py-3 rounded-full transition-all duration-200 text-sm font-medium"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-white">
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.77a8.18 8.18 0 0 0 4.78 1.52V6.84a4.85 4.85 0 0 1-1.01-.15z"/>
+      </svg>
+      @carlos.morales.ec
+    </a>
+  </div>
+
+</section>
+
+<style>
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeInUp 0.7s ease forwards;
+  }
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .name-shine {
+    background: linear-gradient(90deg,
+      #ffffff 0%, #ffffff 35%,
+      #fbbf24 48%, #fef9c3 52%, #fbbf24 56%,
+      #ffffff 65%, #ffffff 100%
+    );
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeInUp 0.7s ease forwards, nameShine 4s linear 1.2s infinite;
+  }
+  @keyframes nameShine {
+    0%   { background-position: 150% center; }
+    100% { background-position: -150% center; }
+  }
+
+  .photo-ring {
+    animation: ringPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes ringPulse {
+    0%, 100% { box-shadow: 0 0 12px 2px rgba(251,191,36,0.35); }
+    50%       { box-shadow: 0 0 36px 12px rgba(251,191,36,0.6); }
+  }
+
+  .ambient-glow {
+    background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(251,191,36,0.07) 0%, transparent 70%);
+    animation: ambientPulse 5s ease-in-out infinite;
+  }
+  @keyframes ambientPulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50%       { opacity: 1;   transform: scale(1.08); }
+  }
+
+  .whatsapp-btn {
+    background: linear-gradient(135deg, #25d366, #128c4a);
+    color: white;
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.35);
+  }
+  .whatsapp-btn:hover {
+    box-shadow: 0 0 36px rgba(37, 211, 102, 0.6);
+    transform: translateY(-2px) scale(1.02);
+  }
+</style>

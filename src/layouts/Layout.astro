@@ -1,0 +1,86 @@
+---
+import '../styles/global.css'
+---
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+
+		<!-- Primary SEO -->
+		<title>Carlos F. Morales | Abogado Ecuador</title>
+		<meta name="title" content="Carlos F. Morales | Abogado Ecuador" />
+		<meta name="description" content="Abogado ecuatoriano especializado en Derecho Procesal Penal y Derecho Administrativo. Asesoría legal, defensa penal y consultoría jurídica en Ecuador." />
+		<meta name="keywords" content="abogado ecuador, defensa penal, derecho administrativo, asesoría jurídica, Carlos Morales abogado, derecho procesal penal Ecuador" />
+		<meta name="author" content="Carlos F. Morales" />
+		<meta name="robots" content="index, follow" />
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://carlosfmorales.ec/" />
+		<meta property="og:title" content="Carlos F. Morales | Abogado Ecuador" />
+		<meta property="og:description" content="Abogado ecuatoriano especializado en Derecho Procesal Penal y Derecho Administrativo. Da mihi factum, dabo tibi ius." />
+		<meta property="og:image" content="https://carlosfmorales.ec/carlos-profile.jpg" />
+		<meta property="og:locale" content="es_EC" />
+
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Carlos F. Morales | Abogado Ecuador" />
+		<meta name="twitter:description" content="Abogado ecuatoriano especializado en Derecho Procesal Penal y Derecho Administrativo." />
+		<meta name="twitter:image" content="https://carlosfmorales.ec/carlos-profile.jpg" />
+
+		<!-- JSON-LD Structured Data -->
+		<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "Person",
+			"name": "Carlos F. Morales",
+			"jobTitle": "Abogado",
+			"description": "Abogado ecuatoriano especializado en Derecho Procesal Penal y Derecho Administrativo",
+			"url": "https://carlosfmorales.ec",
+			"image": "https://carlosfmorales.ec/carlos-profile.jpg",
+			"sameAs": [
+				"https://www.instagram.com/carlosfmoralesec",
+				"https://www.tiktok.com/@carlos.morales.ec"
+			],
+			"knowsAbout": ["Derecho Procesal Penal", "Derecho Administrativo", "Defensa Penal"],
+			"address": {
+				"@type": "PostalAddress",
+				"addressCountry": "EC"
+			}
+		}
+		</script>
+
+		<!-- Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+	</head>
+	<body>
+		<slot />
+
+		<!-- Scroll reveal animation -->
+		<script>
+			const observer = new IntersectionObserver((entries) => {
+				entries.forEach(entry => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('animate-in');
+						observer.unobserve(entry.target);
+					}
+				});
+			}, { threshold: 0.12 });
+
+			document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+		</script>
+	</body>
+</html>
+
+<style>
+	html, body {
+		margin: 0;
+		width: 100%;
+	}
+</style>

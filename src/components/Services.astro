@@ -1,0 +1,46 @@
+---
+const services = [
+  {
+    icon: "⚖️",
+    title: "Defensa Penal",
+    description: "Representación y defensa en procesos penales, garantizando el debido proceso y los derechos fundamentales del cliente.",
+  },
+  {
+    icon: "🏛️",
+    title: "Derecho Administrativo",
+    description: "Asesoría en recursos administrativos, impugnaciones ante entidades del Estado y contratación pública.",
+  },
+  {
+    icon: "📋",
+    title: "Asesoría Jurídica",
+    description: "Consultoría legal integral para personas naturales y jurídicas en temas civiles, contractuales y laborales.",
+  },
+  {
+    icon: "🔍",
+    title: "Consultas Legales",
+    description: "Orientación jurídica personalizada para entender tus derechos y opciones antes de tomar decisiones legales.",
+  },
+];
+---
+<section class="py-20 px-6 border-t border-zinc-800/60">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="text-center mb-14">
+      <h2 class="text-xs uppercase tracking-widest text-amber-400 mb-3 font-semibold">Servicios</h2>
+      <p class="text-zinc-500 text-sm max-w-sm mx-auto">Soluciones legales con criterio, experiencia y compromiso profesional.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      {services.map((s) => (
+        <div class="bg-zinc-900/60 border border-zinc-800 hover:border-amber-400/40 rounded-2xl p-6 transition-all duration-200 group">
+          <div class="text-3xl mb-4">{s.icon}</div>
+          <h3 class="text-white font-semibold text-base mb-2 group-hover:text-amber-400 transition-colors duration-200" style="font-family: 'Playfair Display', serif;">
+            {s.title}
+          </h3>
+          <p class="text-zinc-500 text-sm leading-relaxed">{s.description}</p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
