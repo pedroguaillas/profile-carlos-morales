@@ -4,43 +4,91 @@ const services = [
     icon: "⚖️",
     title: "Defensa Penal",
     description: "Representación y defensa en procesos penales, garantizando el debido proceso y los derechos fundamentales del cliente.",
+    delay: "100",
   },
   {
     icon: "🏛️",
     title: "Derecho Administrativo",
     description: "Asesoría en recursos administrativos, impugnaciones ante entidades del Estado y contratación pública.",
+    delay: "250",
   },
   {
     icon: "📋",
     title: "Asesoría Jurídica",
     description: "Consultoría legal integral para personas naturales y jurídicas en temas civiles, contractuales y laborales.",
+    delay: "400",
   },
   {
     icon: "🔍",
     title: "Consultas Legales",
     description: "Orientación jurídica personalizada para entender tus derechos y opciones antes de tomar decisiones legales.",
+    delay: "550",
   },
 ];
 ---
-<section class="py-20 px-6 border-t border-zinc-800/60">
-  <div class="max-w-4xl mx-auto">
+<section class="services-section relative overflow-hidden border-t border-zinc-800/60 py-24 px-6">
 
-    <div class="text-center mb-14">
+  <!-- Shine sweep line at top -->
+  <div class="shine-line absolute top-0 left-0 right-0 h-px" aria-hidden="true"></div>
+  <!-- Background glow top-center -->
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(251,191,36,0.06) 0%, transparent 60%);" aria-hidden="true"></div>
+
+  <div class="max-w-4xl mx-auto relative z-10">
+
+    <div class="text-center mb-14" data-animate="fade-up">
       <h2 class="text-xs uppercase tracking-widest text-amber-400 mb-3 font-semibold">Servicios</h2>
       <p class="text-zinc-500 text-sm max-w-sm mx-auto">Soluciones legales con criterio, experiencia y compromiso profesional.</p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
       {services.map((s) => (
-        <div class="bg-zinc-900/60 border border-zinc-800 hover:border-amber-400/40 rounded-2xl p-6 transition-all duration-200 group">
-          <div class="text-3xl mb-4">{s.icon}</div>
-          <h3 class="text-white font-semibold text-base mb-2 group-hover:text-amber-400 transition-colors duration-200" style="font-family: 'Playfair Display', serif;">
+        <div
+          class="service-card relative overflow-hidden bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6 transition-all duration-300 group cursor-default"
+          data-animate="fade-up"
+          data-delay={s.delay}
+        >
+          <!-- Card inner glow on hover -->
+          <div class="card-glow absolute inset-0 rounded-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true"></div>
+
+          <div class="text-3xl mb-4 relative z-10">{s.icon}</div>
+          <h3 class="text-white font-semibold text-base mb-2 group-hover:text-amber-400 transition-colors duration-300 relative z-10" style="font-family: 'Playfair Display', serif;">
             {s.title}
           </h3>
-          <p class="text-zinc-500 text-sm leading-relaxed">{s.description}</p>
+          <p class="text-zinc-500 text-sm leading-relaxed relative z-10">{s.description}</p>
         </div>
       ))}
     </div>
 
   </div>
 </section>
+
+<style>
+  .services-section {
+    background: #0b0b11;
+  }
+
+  .shine-line {
+    background: linear-gradient(90deg,
+      transparent 0%,
+      transparent 20%,
+      rgba(251,191,36,0.5) 50%,
+      transparent 80%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: lineShine 5s linear infinite;
+  }
+  @keyframes lineShine {
+    0%   { background-position: 150% 0; }
+    100% { background-position: -150% 0; }
+  }
+
+  .service-card:hover {
+    border-color: rgba(251, 191, 36, 0.35);
+    transform: translateY(-3px);
+  }
+
+  .card-glow {
+    background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(251,191,36,0.08) 0%, transparent 70%);
+  }
+</style>

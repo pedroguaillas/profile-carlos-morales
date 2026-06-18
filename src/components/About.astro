@@ -1,13 +1,35 @@
 ---
 ---
-<section class="py-20 px-6 border-t border-zinc-800/60">
-  <div class="max-w-lg mx-auto text-center">
-    <h2 class="text-xs uppercase tracking-widest text-amber-400 mb-6 font-semibold">Acerca de</h2>
-    <p class="text-zinc-400 leading-relaxed text-sm sm:text-base">
+<section class="about-section relative overflow-hidden border-t border-zinc-800/60 py-24 px-6">
+
+  <!-- Decorative background quote mark -->
+  <div class="absolute top-8 left-1/2 -translate-x-1/2 text-[12rem] font-serif text-amber-400/5 leading-none select-none pointer-events-none" aria-hidden="true">"</div>
+
+  <div class="max-w-lg mx-auto text-center relative z-10">
+
+    <div data-animate="fade-up">
+      <h2 class="text-xs uppercase tracking-widest text-amber-400 mb-6 font-semibold">Acerca de</h2>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-sm sm:text-base" data-animate="fade-up" data-delay="200">
       Abogado ecuatoriano comprometido con la justicia y el derecho. Actualmente cursando
       maestrías en <span class="text-zinc-200">Derecho Procesal Penal</span> en la UNEMI
       y <span class="text-zinc-200">Derecho Administrativo</span> en la UBE.
       Apasionado por el contenido jurídico y la divulgación del derecho en redes sociales.
     </p>
+
+    <!-- Divider -->
+    <div class="flex items-center justify-center gap-4 mt-10" data-animate="fade-up" data-delay="400">
+      <div class="h-px w-16 bg-zinc-700"></div>
+      <span class="text-amber-400/60 text-lg">⚖️</span>
+      <div class="h-px w-16 bg-zinc-700"></div>
+    </div>
+
   </div>
 </section>
+
+<style>
+  .about-section {
+    background: #09090b;
+  }
+</style>

@@ -1,18 +1,90 @@
 ---
 ---
-<section class="border-t border-zinc-800/60 py-16 px-6">
-  <div class="max-w-xl mx-auto grid grid-cols-3 gap-8 text-center">
-    <div>
-      <div class="text-3xl font-bold text-amber-400" style="font-family: 'Playfair Display', serif;">397</div>
-      <div class="text-zinc-500 text-xs mt-2 uppercase tracking-wider">Instagram</div>
+<section class="stats-section relative overflow-hidden border-t border-zinc-800/60 py-20 px-6">
+
+  <!-- Shine sweep line at top -->
+  <div class="shine-line absolute top-0 left-0 right-0 h-px" aria-hidden="true"></div>
+  <!-- Subtle section glow -->
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(251,191,36,0.05) 0%, transparent 70%);" aria-hidden="true"></div>
+
+  <div class="max-w-xl mx-auto grid grid-cols-3 gap-8 text-center relative z-10">
+
+    <div data-animate="zoom" data-delay="100">
+      <div class="stat-number text-4xl font-bold text-amber-400" data-target="397" data-suffix="" style="font-family: 'Playfair Display', serif;">0</div>
+      <div class="text-zinc-500 text-xs mt-2 uppercase tracking-wider">Seguidores Instagram</div>
     </div>
-    <div>
-      <div class="text-3xl font-bold text-amber-400" style="font-family: 'Playfair Display', serif;">1.1K</div>
-      <div class="text-zinc-500 text-xs mt-2 uppercase tracking-wider">TikTok</div>
+
+    <div data-animate="zoom" data-delay="300">
+      <div class="stat-number text-4xl font-bold text-amber-400" data-target="1135" data-suffix="K" data-divisor="1000" style="font-family: 'Playfair Display', serif;">0</div>
+      <div class="text-zinc-500 text-xs mt-2 uppercase tracking-wider">Seguidores TikTok</div>
     </div>
-    <div>
-      <div class="text-3xl font-bold text-amber-400" style="font-family: 'Playfair Display', serif;">21.2K</div>
-      <div class="text-zinc-500 text-xs mt-2 uppercase tracking-wider">Likes</div>
+
+    <div data-animate="zoom" data-delay="500">
+      <div class="stat-number text-4xl font-bold text-amber-400" data-target="21200" data-suffix="K" data-divisor="1000" style="font-family: 'Playfair Display', serif;">0</div>
+      <div class="text-zinc-500 text-xs mt-2 uppercase tracking-wider">Likes TikTok</div>
     </div>
+
   </div>
 </section>
+
+<style>
+  .stats-section {
+    background: #0e0e15;
+  }
+
+  .shine-line {
+    background: linear-gradient(90deg,
+      transparent 0%,
+      transparent 20%,
+      rgba(251,191,36,0.6) 50%,
+      transparent 80%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: lineShine 4s linear infinite;
+  }
+  @keyframes lineShine {
+    0%   { background-position: 150% 0; }
+    100% { background-position: -150% 0; }
+  }
+</style>
+
+<script>
+  function animateCounter(el: HTMLElement) {
+    const target = parseInt(el.dataset.target || '0');
+    const divisor = parseFloat(el.dataset.divisor || '1');
+    const suffix = el.dataset.suffix || '';
+    const duration = 1600;
+    let start: number | null = null;
+
+    const step = (timestamp: number) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = eased * target;
+
+      if (divisor > 1) {
+        el.textContent = (value / divisor).toFixed(value / divisor >= 10 ? 1 : 1) + suffix;
+      } else {
+        el.textContent = Math.floor(value).toString();
+      }
+
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = divisor > 1 ? (target / divisor).toFixed(1) + suffix : target.toString();
+    };
+
+    requestAnimationFrame(step);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target as HTMLElement;
+        animateCounter(el);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll<HTMLElement>('.stat-number').forEach(el => counterObserver.observe(el));
+</script>
